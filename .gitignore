@@ -1,0 +1,23 @@
+# KOKOK CHICKEN INASAL - Online Ordering System
+# Ignore uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Ignore config with sensitive data (if using environment variables)
+# config/config.php
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak

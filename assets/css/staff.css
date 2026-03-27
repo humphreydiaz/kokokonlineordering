@@ -1,0 +1,254 @@
+/**
+ * Staff Interface Stylesheet
+ */
+
+/* Staff Navigation */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Dashboard Stats */
+.stats-sticky-wrapper {
+    position: fixed;
+    top: 56px; /* below the navbar */
+    left: 0;
+    right: 0;
+    z-index: 1019;
+    background: #f8f9fa;
+    padding-top: 10px;
+    padding-bottom: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats-sticky-wrapper .stats-card {
+    margin-bottom: 0;
+}
+
+.stats-spacer {
+    height: 150px; /* space for the fixed stats cards + navbar */
+}
+
+body {
+    background: #f8f9fa;
+    padding-top: 56px; /* space for the fixed navbar */
+}
+
+.stats-card {
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.stats-card.pending {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.stats-card.processing {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.stats-card.ready {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.stats-card.completed {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+.stats-card .icon {
+    font-size: 3rem;
+    opacity: 0.8;
+}
+
+.stats-card .number {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.stats-card .label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Order Cards */
+.order-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.order-number {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #dc3545;
+}
+
+.order-time {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.order-items {
+    margin: 15px 0;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #dc3545;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.customer-info {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.customer-info p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+}
+
+/* Order Actions */
+.order-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.order-actions .btn {
+    flex: 1;
+}
+
+/* Filter Bar */
+.filter-bar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 10px 20px;
+    border: 2px solid #dee2e6;
+    border-radius: 25px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    text-decoration: none;
+    color: #333;
+    display: inline-block;
+}
+
+.filter-tab:hover {
+    border-color: #007bff;
+    background: #f8f9fa;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.filter-tab.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.filter-tab.active:hover {
+    color: white;
+}
+
+/* DataTables Custom Styling */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+table.dataTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .order-actions {
+        flex-direction: column;
+    }
+    
+    .stats-card {
+        margin-bottom: 15px;
+    }
+    
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .filter-bar,
+    .order-actions,
+    .no-print {
+        display: none !important;
+    }
+    
+    .order-card {
+        box-shadow: none;
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+}
