@@ -59,7 +59,7 @@ $page_title = 'Staff Login';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background: linear-gradient(135deg, #F4E04D 0%, #FFD700 100%);
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -71,17 +71,18 @@ $page_title = 'Staff Login';
             padding: 20px;
         }
         .login-card {
-            background: white;
+            background: #2c3e50;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             overflow: hidden;
-            border: 4px solid #8B4513;
+            border: 1px solid rgba(255,255,255,0.08);
         }
         .login-header {
-            background: linear-gradient(135deg, #DC143C 0%, #B91326 100%);
+            background: rgba(0,0,0,0.2);
             color: white;
             padding: 40px 30px;
             text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
         .login-header img {
             width: 150px;
@@ -90,64 +91,79 @@ $page_title = 'Staff Login';
             background: white;
             padding: 10px;
             border-radius: 50%;
-            border: 3px solid #F4E04D;
+            border: 3px solid rgba(255,255,255,0.2);
         }
         .login-header h3 {
             font-weight: 700;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: #ecf0f1;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+        }
+        .login-header p {
+            color: #95a5a6;
         }
         .login-body {
             padding: 40px;
-            background: linear-gradient(to bottom, #FFF8DC, #FFFACD);
+            background: #34495e;
         }
         .form-label {
-            color: #8B4513;
+            color: #bdc3c7;
             font-weight: 600;
         }
         .input-group-text {
-            background-color: #DC143C;
-            color: white;
-            border: 2px solid #8B4513;
+            background-color: #2c3e50;
+            color: #bdc3c7;
+            border: 1px solid rgba(255,255,255,0.1);
             padding: 12px 16px;
             font-size: 1.1rem;
         }
         .form-control {
-            border: 2px solid #F4E04D;
+            background-color: #2c3e50;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #ecf0f1;
             padding: 12px 16px;
             font-size: 1.1rem;
         }
+        .form-control::placeholder {
+            color: #7f8c8d;
+        }
         .form-control:focus {
-            border-color: #DC143C;
-            box-shadow: 0 0 0 0.2rem rgba(220, 20, 60, 0.25);
+            background-color: #2c3e50;
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+            color: #ecf0f1;
         }
         .btn-login {
-            background: linear-gradient(135deg, #DC143C 0%, #B91326 100%);
-            border: 3px solid #8B4513;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
             color: white;
             padding: 12px;
             font-weight: 600;
             width: 100%;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
         }
         .btn-login:hover {
-            background: linear-gradient(135deg, #B91326 0%, #A01120 100%);
+            background: linear-gradient(135deg, #c82333 0%, #a71d2a 100%);
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(220, 20, 60, 0.3);
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
         }
         .alert {
-            border: 2px solid;
+            border: 1px solid;
             font-weight: 500;
         }
         .alert-danger {
-            background-color: #FFE5E5;
-            border-color: #DC143C;
-            color: #8B0000;
+            background-color: rgba(220, 53, 69, 0.15);
+            border-color: #dc3545;
+            color: #f5a8b0;
         }
         .alert-warning {
-            background-color: #FFF8E1;
-            border-color: #FFA500;
-            color: #8B4513;
+            background-color: rgba(255, 193, 7, 0.15);
+            border-color: #ffc107;
+            color: #ffd966;
+        }
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
         }
         /* Hide native browser password reveal button */
         input[type="password"]::-ms-reveal,
@@ -155,9 +171,9 @@ $page_title = 'Staff Login';
             display: none !important;
         }
         .toggle-password {
-            background-color: #DC143C;
-            border: 2px solid #8B4513;
-            color: white;
+            background-color: #2c3e50;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
             cursor: pointer;
             padding: 12px 14px;
             font-size: 1.1rem;
@@ -168,22 +184,29 @@ $page_title = 'Staff Login';
             opacity: 1 !important;
         }
         .toggle-password:hover {
-            background-color: #B91326;
-            color: white;
+            color: #ecf0f1;
+            background-color: #34495e;
         }
         a {
-            color: #8B4513;
-            font-weight: 600;
+            color: #95a5a6;
+            font-weight: 500;
         }
         a:hover {
-            color: #DC143C;
+            color: #ecf0f1;
+        }
+        .text-muted {
+            color: #95a5a6 !important;
+        }
+        hr {
+            border-color: rgba(255,255,255,0.1);
         }
         .default-login {
-            background: white;
+            background: #2c3e50;
             padding: 10px;
             border-radius: 8px;
-            border: 2px solid #F4E04D;
-            color: #8B4513;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #ecf0f1;
+            display: block;
         }
     </style>
 </head>
