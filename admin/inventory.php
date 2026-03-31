@@ -233,10 +233,17 @@ include __DIR__ . '/../includes/admin-header.php';
 
 <!-- Low Stock Alert -->
 <?php if ($low_stock_count > 0): ?>
-<div class="alert alert-warning">
+<div class="alert alert-warning" id="lowStockAlert" style="cursor:pointer;" title="Click to view low stock items">
     <i class="fas fa-exclamation-triangle"></i>
     <strong>Low Stock Alert!</strong> <?php echo $low_stock_count; ?> ingredient(s) are running low on stock.
 </div>
+<script>
+document.getElementById('lowStockAlert').addEventListener('click', function() {
+    document.getElementById('statusFilter').value = 'low';
+    document.getElementById('statusFilter').dispatchEvent(new Event('change'));
+    document.getElementById('inventoryTable').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
 <?php endif; ?>
 
 <!-- Inventory Table -->

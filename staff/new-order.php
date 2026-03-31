@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
 
             // Check stock availability
             foreach ($_SESSION['staff_cart'] as $item_id => $item) {
-                $stmt = $pdo->prepare("SELECT stock_quantity, name FROM menu_items WHERE id = ?");
+                $stmt = $pdo->prepare("SELECT stock_quantity, name, category_id FROM menu_items WHERE id = ?");
                 $stmt->execute([$item_id]);
                 $menu_item = $stmt->fetch();
 
@@ -48,6 +48,156 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
                 // Special case: check inventory for Chicken (whole) in ingredients table
                 if ($item_id == 1) {
                     $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 1");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 1.5;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for Pigar Pigar (Sharing) in ingredients table
+                if ($item_id == 9) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 82");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for Eggs (id=37) if category_id == 4
+                if ($menu_item && isset($menu_item['category_id']) && $menu_item['category_id'] == 4) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 37");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for Chicken Wings (id=2) if category_id == 7
+                if ($menu_item && isset($menu_item['category_id']) && $menu_item['category_id'] == 7) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 2");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for Coke 1.5 liters in ingredients table
+                if ($item_id == 63) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 67");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 1.5;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for Sprite 1.5 liter in ingredients table
+                if ($item_id == 64) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 83");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 1.5;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for SIZZLING BURGER PATTIES in ingredients table
+                if ($item_id == 16) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 13");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for CORNSILOG in ingredients table
+                if ($item_id == 30) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 15");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 0.5;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for HOTTSILOG in ingredients table
+                if ($item_id == 29) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 12");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for TOCILOG in ingredients table
+                if ($item_id == 28) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 14");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 0.5;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for SIOMSILOG in ingredients table
+                if ($item_id == 77) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 70");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        $required_qty = $item['quantity'] * 3;
+                        if ($ingredient['quantity'] < $required_qty) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for BANGSILOG in ingredients table
+                if ($item_id == 26) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 17");
+                    $stmt_ing->execute();
+                    $ingredient = $stmt_ing->fetch();
+                    if ($ingredient && $ingredient['quantity'] !== null) {
+                        if ($ingredient['quantity'] < $item['quantity']) {
+                            throw new Exception("Insufficient ingredient stock for " . $ingredient['name']);
+                        }
+                    }
+                }
+
+                // Special case: check inventory for SIZZLING CHICKEN INASAL / KOKOK INASAL in ingredients table
+                if ($item_id == 20 || $item_id == 42) {
+                    $stmt_ing = $pdo->prepare("SELECT quantity, name FROM ingredients WHERE id = 84");
                     $stmt_ing->execute();
                     $ingredient = $stmt_ing->fetch();
                     if ($ingredient && $ingredient['quantity'] !== null) {
@@ -114,9 +264,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
                 ]);
 
                 // Decrease stock
-                $stmt_check = $pdo->prepare("SELECT stock_quantity FROM menu_items WHERE id = ?");
+                $stmt_check = $pdo->prepare("SELECT stock_quantity, category_id FROM menu_items WHERE id = ?");
                 $stmt_check->execute([$item_id]);
-                $current_stock = $stmt_check->fetchColumn();
+                $item_data = $stmt_check->fetch();
+                $current_stock = $item_data !== false ? $item_data['stock_quantity'] : false;
+                $category_id = $item_data !== false ? $item_data['category_id'] : null;
 
                 if ($current_stock !== null && $current_stock !== false) {
                     $new_stock = $current_stock - $item['quantity'];
@@ -136,12 +288,254 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
                     $current_ing_stock = $stmt_ing_check->fetchColumn();
 
                     if ($current_ing_stock !== null && $current_ing_stock !== false) {
-                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        $deduct_qty = $item['quantity'] * 1.5;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
                         if ($new_ing_stock <= 0) {
                             $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 1");
                             $stmt_ing_update->execute();
                         } else {
                             $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 1");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for Pigar Pigar (Sharing) from ingredients table
+                if ($item_id == 9) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 82");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 82");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 82");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for Eggs (id=37) if category_id == 4
+                if (isset($category_id) && $category_id == 4) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 37");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 37");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 37");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for Chicken Wings (id=2) if category_id == 7
+                if (isset($category_id) && $category_id == 7) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 2");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 0.25;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 2");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 2");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for CHICKEN WINGS - CW3 (4PCS) from ingredients table
+                if ($item_id == 41) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 2");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 0.25;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 2");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 2");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for Coke 1.5 liters from ingredients table
+                if ($item_id == 63) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 67");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 1.5;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 67");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 67");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for Sprite 1.5 liter from ingredients table
+                if ($item_id == 64) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 83");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 1.5;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 83");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 83");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for SIZZLING BURGER PATTIES from ingredients table
+                if ($item_id == 16) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 13");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 13");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 13");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for CORNSILOG from ingredients table
+                if ($item_id == 30) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 15");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 0.5;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 15");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 15");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for HOTTSILOG from ingredients table
+                if ($item_id == 29) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 12");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 12");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 12");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for TOCILOG from ingredients table
+                if ($item_id == 28) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 14");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 0.5;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 14");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 14");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for SIOMSILOG from ingredients table
+                if ($item_id == 77) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 70");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $deduct_qty = $item['quantity'] * 3;
+                        $new_ing_stock = $current_ing_stock - $deduct_qty;
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 70");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 70");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for BANGSILOG from ingredients table
+                if ($item_id == 26) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 17");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 17");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 17");
+                            $stmt_ing_update->execute([$new_ing_stock]);
+                        }
+                    }
+                }
+
+                // Special case: deduct inventory for SIZZLING CHICKEN INASAL / KOKOK INASAL from ingredients table
+                if ($item_id == 20 || $item_id == 42) {
+                    $stmt_ing_check = $pdo->prepare("SELECT quantity FROM ingredients WHERE id = 84");
+                    $stmt_ing_check->execute();
+                    $current_ing_stock = $stmt_ing_check->fetchColumn();
+
+                    if ($current_ing_stock !== null && $current_ing_stock !== false) {
+                        $new_ing_stock = $current_ing_stock - $item['quantity'];
+                        if ($new_ing_stock <= 0) {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = 0 WHERE id = 84");
+                            $stmt_ing_update->execute();
+                        } else {
+                            $stmt_ing_update = $pdo->prepare("UPDATE ingredients SET quantity = ? WHERE id = 84");
                             $stmt_ing_update->execute([$new_ing_stock]);
                         }
                     }
